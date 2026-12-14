@@ -1,0 +1,23 @@
+[Unit]
+Description=Lumyth desk (Node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lumyth
+Group=lumyth
+WorkingDirectory=/opt/lumyth
+ExecStart=/usr/bin/node server/index.js
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=3
+# hardening: the app only needs its own folder
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/lumyth/data /opt/lumyth/.env
+
+[Install]
+WantedBy=multi-user.target

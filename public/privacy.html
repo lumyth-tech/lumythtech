@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumyth · Privacy</title>
+<meta name="description" content="What Lumyth stores about you: your email, a hashed password and your saved workspaces. Never your keys.">
+<link rel="canonical" href="https://lumyth.tech/privacy">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/account.css">
+<style>
+  body { display: block; padding: 48px 20px 80px; }
+  main { max-width: 680px; margin: 0 auto; }
+  .brand { flex-direction: row; gap: 12px; justify-content: flex-start; margin-bottom: 36px; }
+  .brand img { width: 40px; height: 40px; margin: 0; }
+  h1 { text-align: left; font-size: 30px; margin-bottom: 4px; }
+  .upd { color: var(--t3); font: 12px 'Geist Mono', monospace; margin-bottom: 30px; }
+  h2 { font-size: 16px; margin: 28px 0 8px; }
+  p, li { color: var(--t2); font-size: 14px; line-height: 1.7; }
+  ul { padding-left: 20px; } a { color: var(--t1); }
+  .foot { margin-top: 44px; font-size: 13px; color: var(--t3); }
+</style>
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/brand/lumyth-emblem-dark.svg" alt=""><span>LUMYTH</span></a>
+  <h1>Privacy</h1>
+  <div class="upd">Last updated 13 December 2026</div>
+  <p>This page explains what Lumyth stores about you and why. Short version: your email, a hashed password, and nothing about your wallet beyond what is already public on the chain.</p>
+  <h2>What we store</h2>
+  <ul>
+    <li><b>Your email address</b> and the date you signed up, so you can sign in and receive account emails.</li>
+    <li><b>Your password</b>, only as a salted scrypt hash. We cannot read it.</li>
+    <li><b>Your workspaces</b>: the desk tabs you save (a name, a token address and which panes are shown), so they follow you to any device.</li>
+    <li><b>Session cookies</b>: one cookie that keeps you signed in for up to 30 days. No advertising or analytics cookies.</li>
+    <li><b>Server logs</b>: IP address, time and page requested, kept for security and to stop abuse such as password guessing.</li>
+  </ul>
+  <h2>Your wallet</h2>
+  <p>Lumyth never receives your private key or seed phrase and cannot move your funds. When you connect a wallet, the desk reads your public address to show balances and to build swaps that you sign yourself. Transactions you sign are public on Robinhood Chain.</p>
+  <h2>Services we use</h2>
+  <ul>
+    <li><b>Resend</b> sends account emails (set-password and reset links).</li>
+    <li><b>Google Fonts</b> serves the fonts on these pages, so your browser contacts Google.</li>
+    <li>Market data comes from Robinhood Chain and from third-party market data services. We do not send them your email.</li>
+    <li>Questions you ask the agent are sent to Anthropic's Claude to produce an answer.</li>
+  </ul>
+  <h2>We do not</h2>
+  <p>Sell your data, show you ads, or share your email with anyone except to send you account emails.</p>
+  <h2>Deleting your data</h2>
+  <p>Sign in and open <a href="/account">Account</a>, then choose <b>Delete account</b>. Your email, password and saved workspaces are removed right away.</p>
+  <div class="foot"><a href="/">← lumyth.tech</a> · <a href="/terms">Terms</a></div>
+</main>
+</body>
+</html>

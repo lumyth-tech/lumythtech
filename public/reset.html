@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumyth · Choose a password</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/account.css">
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/brand/lumyth-emblem-dark.svg" alt=""><span>LUMYTH</span></a>
+  <form id="f">
+    <h1>Choose a password</h1>
+    <p class="sub">At least 8 characters. The link in your email works once.</p>
+    <label for="p1">New password</label><input id="p1" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="p2">Repeat password</label><input id="p2" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="go" type="submit">Save password</button>
+    <div class="msg" id="m" role="alert"></div>
+    <div class="row"><a class="ln" href="/forgot">Need a new link?</a><a class="ln" href="/signin">Sign in</a></div>
+  </form>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var token = new URLSearchParams(location.search).get('token') || '';
+  // keep the token out of the address bar and history once read
+  if (token) history.replaceState(null, '', '/reset');
+  else { $('m').className = 'msg err'; $('m').textContent = 'This page needs the link from your email.'; }
+  $('f').onsubmit = function (e) {
+    e.preventDefault(); var b = this.querySelector('.go'), m = $('m');
+    if ($('p1').value !== $('p2').value) { m.className = 'msg err'; m.textContent = 'The two passwords are not the same'; return; }
+    b.disabled = true; m.className = 'msg'; m.textContent = '';
+    fetch('/api/account/reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token, password: $('p1').value }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong'); return j; }); })
+      .then(function () { location.replace('/app'); })
+      .catch(function (er) { m.className = 'msg err'; m.textContent = er.message; b.disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>

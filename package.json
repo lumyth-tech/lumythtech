@@ -1,0 +1,16 @@
+{
+  "name": "lumyth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "viem": "^2.58.10"
+  }
+}

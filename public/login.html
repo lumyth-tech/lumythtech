@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumyth · Desk owner login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#0b0912; --bg3:#181423; --line2:#352d4a; --t1:#ece9f4; --t2:#a8a1bb; --t3:#857e9d; --accent:#b794ff; --red:#ff6b81; }
+  html { background: var(--bg); } html[data-theme="light"] { filter: invert(1) hue-rotate(180deg) brightness(.95); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: radial-gradient(60% 50% at 50% 30%, rgba(183,148,255,.10), transparent 70%), var(--bg); color: var(--t1); font: 14px/1.5 Geist, system-ui, sans-serif; display: grid; place-items: center; padding: 24px; }
+  main { width: 100%; max-width: 340px; text-align: center; }
+  .emblem { border-radius: 50%; width: 132px; height: 132px; display: block; margin: 0 auto 18px; }
+  h1 { font: 600 22px 'Cormorant Garamond', serif; letter-spacing: .26em; margin: 0 0 4px; padding-left: .26em; }
+  p { color: var(--t2); margin: 0 0 26px; font-size: 13px; }
+  label { display: block; text-align: left; font: 11px 'Geist Mono', monospace; color: var(--t3); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+  input { width: 100%; height: 42px; border-radius: 8px; border: 0; box-shadow: inset 0 0 0 1px var(--line2); background: var(--bg3); color: var(--t1); padding: 0 14px; font: inherit; outline: none; }
+  input:focus { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(183,148,255,.18); }
+  button { margin-top: 14px; width: 100%; height: 42px; border: 0; border-radius: 8px; background: var(--t1); color: #0b0912; font: 600 14px Geist, sans-serif; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .err { min-height: 20px; margin-top: 12px; color: var(--red); font-size: 13px; }
+  @media (max-width: 600px) { input { font-size: 16px; } }
+  a { color: var(--t2); font-size: 12px; text-decoration: none; } a:hover { color: var(--t1); }
+</style>
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<main>
+  <img class="emblem" src="/brand/lumyth-emblem-dark.svg" alt="" width="132" height="132">
+  <h1>LUMYTH</h1>
+  <p>Desk owner login. Members, <a href="/signin" style="color:var(--accent);font-size:13px">sign in with your email</a>.</p>
+  <form id="f">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required autofocus>
+    <button id="go" type="submit">Open desk</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <a href="/">← Back to lumyth</a>
+</main>
+<script>
+  const f = document.getElementById('f'), pw = document.getElementById('pw'), go = document.getElementById('go'), err = document.getElementById('err');
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); go.disabled = true; err.textContent = '';
+    try {
+      const r = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw.value }) });
+      if (r.ok) return location.replace('/app');
+      err.textContent = (await r.json().catch(() => ({}))).error || 'Sign-in failed';
+    } catch { err.textContent = 'Network error'; }
+    go.disabled = false; pw.select();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# secrets and runtime data: never in git
+.env
+.env.*
+!.env.example
+data/
+backups/
+*.tgz
+
+# dependencies and local tooling
+node_modules/
+.claude/
+.DS_Store
+Thumbs.db
+
+# address of the server, used by deploy/pull-backup.ps1
+deploy/server.local

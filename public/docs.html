@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumyth · Docs</title>
+<meta name="description" content="How Lumyth works: research any Robinhood Chain token, follow its holders and KOL activity, ask the agent, keep workspaces and swap from your own wallet.">
+<link rel="canonical" href="https://lumyth.tech/docs">
+<meta property="og:title" content="Lumyth Docs">
+<meta property="og:description" content="How the Lumyth trading desk for Robinhood Chain works.">
+<meta property="og:image" content="https://lumyth.tech/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+  nav.top { background: rgba(11,9,18,.96); border-bottom-color: var(--line); }
+  .pills { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; font-size: 13px; }
+  .pills a { padding: 5px 12px; border-radius: 6px; color: var(--t2); } .pills a.on, .pills a:hover { background: var(--bg4); color: var(--t1); }
+  .search { width: 190px; height: 28px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line2); display: flex; align-items: center; padding: 0 10px; color: var(--t3); font-size: 12px; gap: 8px; }
+  .search kbd { margin-left: auto; font: 10px var(--mono); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .dhero { text-align: center; padding: 170px 0 90px; position: relative; }
+  .dhero::before { content: ""; position: absolute; left: 50%; top: 60px; width: min(720px, 100vw); height: 420px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(183,148,255,.16), transparent); pointer-events: none; }
+  .dhero h1 { font-size: clamp(40px, 5vw, 68px); letter-spacing: -.035em; font-weight: 600; line-height: 1.04; }
+  .dhero p { color: var(--t2); font-size: 17px; max-width: 520px; margin: 20px auto 28px; line-height: 1.5; }
+  .ghost { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--line2); font-size: 13px; font-weight: 600; margin-left: 8px; }
+  .feat { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; padding: 70px 0; border-top: 1px solid var(--line); }
+  .feat h2 { font-size: 34px; letter-spacing: -.025em; font-weight: 600; }
+  .feat > div > p { color: var(--t2); line-height: 1.55; margin: 14px 0 26px; }
+  .feat li { list-style: none; margin-bottom: 18px; } .feat li b { display: block; font-size: 14px; margin-bottom: 3px; } .feat li span { color: var(--t2); font-size: 13px; }
+  .feat a.more { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .shot { border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); overflow: hidden; box-shadow: 0 40px 80px -40px rgba(120, 80, 220, .35); }
+  .shot .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+  .shot .bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line2); } .shot .bar span { margin-left: 14px; font: 10px var(--mono); color: var(--t3); padding: 2px 10px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line2); }
+  .shot .g { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 92px; gap: 6px; padding: 8px; }
+  .shot .c { border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 10px; color: var(--t2); position: relative; overflow: hidden; }
+  .shot .c b { display: block; color: var(--t1); font-size: 16px; margin-top: 4px; }
+  .shot svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 50%; }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 22px; background: var(--bg2); transition: border-color .2s, transform .3s var(--ease); }
+  .card:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .card .tg { font: 10px var(--mono); color: var(--accent); letter-spacing: .1em; } .card h3 { font-size: 16px; margin: 10px 0 8px; } .card p { color: var(--t2); font-size: 13px; line-height: 1.5; }
+  .card .ic { width: 30px; height: 30px; border-radius: 7px; background: var(--bg4); display: grid; place-items: center; color: var(--accent2); margin-bottom: 14px; font-size: 13px; }
+  .card small { display: block; margin-top: 14px; font: 10px var(--mono); color: var(--t3); }
+  .sec, .card { scroll-margin-top: 64px; }
+  .sec { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sec h2 { font-size: 34px; letter-spacing: -.025em; font-weight: 600; }
+  .ctaband { text-align: center; padding: 100px 0 120px; border-top: 1px solid var(--line); }
+  .ctaband h2 { font-size: 40px; letter-spacing: -.03em; } .ctaband p { color: var(--t2); margin: 12px 0 26px; }
+  @media (max-width: 900px) { .pills, .search { display: none; } .feat, .cases { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="top on">
+  <a href="/" class="logo"><svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>LUMYTH</a>
+  <div class="pills"><a href="/docs" data-to="top" class="on">Home</a><a href="/docs" data-to="overview">Guide</a><a href="/docs" data-to="cases">Use cases</a></div>
+  <div class="nav-r">
+    <button class="theme-btn" id="themeBtn" aria-label="Switch theme">
+      <svg class="i-moon" viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5 6 6 0 1 0 13.5 10.2z"/></svg>
+      <svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>
+    </button>
+    <a href="/app" class="btn">Open desk</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <section class="dhero">
+    <h1 data-rv>Your own agentic<br>trading floor.</h1>
+    <p data-rv="1">Lumyth is a live trading desk for Robinhood Chain. Research a token, ask the agent about it, and swap from your own wallet, all on one screen.</p>
+    <div data-rv="2"><a href="/docs" data-to="overview" class="btn lg">Read the guide →</a><a href="/app" class="ghost">Open desk</a></div>
+  </section>
+
+  <section class="feat">
+    <div data-rv>
+      <h2>Research a token.</h2>
+      <p>Search any Robinhood Chain token by name, symbol or contract and see it on one screen.</p>
+      <ul><li><b>Price chart</b><span>Candles from 5 minutes to 1 day, with the on-chain Uniswap price updated every few seconds.</span></li>
+        <li><b>Holders</b><span>Holder count and how much of the supply the largest wallets hold.</span></li>
+        <li><b>KOL activity</b><span>Known traders and KOL wallets in the token, with what they bought, sold and made.</span></li>
+        <li><b>Flow and trades</b><span>Buy and sell flow, the biggest traders and every recent trade as it happens.</span></li></ul>
+      <a class="more" href="/docs" data-to="g-desk">The desk →</a>
+    </div>
+    <div class="shot" data-rv="1" data-shot="a"></div>
+  </section>
+
+  <section class="feat">
+    <div data-rv>
+      <h2>Ask the agent.</h2>
+      <p>Ask about a token in plain words. The agent reads live chain and DEX data and answers from it.</p>
+      <ul><li><b>Plain words</b><span>"How is PONS doing?" or "Who are the biggest traders this hour?"</span></li>
+        <li><b>Live data only</b><span>It looks prices, holders and trades up with its tools instead of guessing.</span></li>
+        <li><b>Shows it on the desk</b><span>When you name a token, the desk switches to it.</span></li></ul>
+      <a class="more" href="/docs" data-to="g-agent">The agent →</a>
+    </div>
+    <div class="shot" data-rv="1" data-shot="b"></div>
+  </section>
+
+  <section class="feat">
+    <div data-rv>
+      <h2>Swap from your wallet.</h2>
+      <p>Trade from the screen you research on. Lumyth builds the swap; you sign it.</p>
+      <ul><li><b>Pons, Uniswap v3 and v4</b><span>Pay with ETH, get a live quote, set your slippage.</span></li>
+        <li><b>You sign every trade</b><span>The transaction opens in your own wallet. Lumyth never holds your keys or funds.</span></li>
+        <li><b>No hidden fee</b><span>You pay the pool fee and network gas, nothing on top.</span></li></ul>
+      <a class="more" href="/docs" data-to="g-trade">Trading →</a>
+    </div>
+    <div class="shot" data-rv="1" data-shot="c"></div>
+  </section>
+
+  <section class="sec" id="cases">
+    <h2 data-rv>What will you do with Lumyth?</h2>
+    <div class="cases">
+      <div class="card" data-rv="1"><div class="tg">RESEARCH</div><h3>Check a token before buying</h3><p>Price, liquidity, holders and flow on one screen before you commit.</p></div>
+      <div class="card" data-rv="2"><div class="tg">AGENT</div><h3>Ask what is moving</h3><p>Let the agent pull the snapshot and tell you who is buying and selling.</p></div>
+      <div class="card" data-rv="3"><div class="tg">TRADE</div><h3>Swap in one place</h3><p>Quote and sign a swap without leaving the chart.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="overview">
+    <div class="eyebrow" data-rv>Guide</div>
+    <h2 data-rv style="margin-top:8px">How Lumyth works</h2>
+    <p data-rv style="color:var(--t2);margin-top:10px">Everything the desk does today, area by area.</p>
+    <div class="cases" id="areas"></div>
+  </section>
+</main>
+
+<section class="ctaband"><h2 data-rv>Open the live desk.</h2><p data-rv="1">Sign up with your email, set a password, and the desk is yours.</p><a data-rv="2" href="/signup" class="btn lg" id="ctaGo">Sign up free</a></section>
+
+<footer><div class="fbot" style="margin-top:0"><span>© 2026 Lumyth · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span><span>Lumyth gives no investment advice. Trading carries risk.</span></div></footer>
+
+<script src="crystal.js"></script>
+<script src="links.js"></script>
+<script>
+(function () {
+  Crystal.drawMarks();
+  document.getElementById('themeBtn').onclick = function () { var h = document.documentElement, n = h.dataset.theme === 'light' ? 'dark' : 'light'; h.dataset.theme = n; try { localStorage.setItem('amx-theme', n); } catch (e) {} };
+  var AREAS = [
+    ['g-start', '▶', 'Get started', 'Sign up on the home page with your email. Lumyth emails you a link to set a password; after that you sign in at lumyth.tech/signin and the live desk opens. Forgot it? Use "Forgot password" on the sign-in page.'],
+    ['g-desk', '▦', 'The desk', 'Search a token at the top. The desk shows its price chart (5m to 1d), market data, holders, buy and sell flow, the biggest traders, KOL activity and a live list of recent trades. Data comes from Robinhood Chain itself and from market data services.'],
+    ['g-social', '@', 'KOL activity', 'KOL activity lists known traders: wallets tagged as KOL or renowned, or with a linked X account, among the top traders of the token, with what they bought, sold and made.'],
+    ['g-ws', '▤', 'Workspaces', 'Open as many workspaces as you need with the + above the board. Each one keeps its own token and its own set of panes (Panes menu), and they are saved to your account, so they follow you to any device. Double-click a tab to rename it.'],
+    ['g-agent', '✦', 'The agent', 'The Agent tab answers questions about any Robinhood Chain token from live data. Members can ask up to 30 questions a day. It explains; it never trades for you and gives no investment advice.'],
+    ['g-trade', '⇅', 'Trading', 'Connect a wallet that supports Robinhood Chain (chain id 4663). Choose Buy or Sell, enter an amount, check the quote and slippage, then sign in your wallet. A new Pons token trades on its own curve until it moves to Uniswap. For every other token Lumyth compares the Uniswap v3 and v4 pools that lead to ETH and uses the one that gives you the most. Selling asks for one or two approvals first, each for exactly the amount you sell. A few Pons tokens are paired with a tokenized stock instead of ETH; those take two swaps in a row, and your wallet asks for each. If a v4 pool would let you buy but not sell, Lumyth blocks the purchase.'],
+    ['g-account', '◉', 'Account', 'Your account page shows your email and lets you change your password, sign out, or delete your account and its saved workspaces. Changing or resetting the password signs you out on other devices.'],
+    ['g-security', '⛨', 'Security', 'Lumyth is non-custodial: it never sees your private key and cannot move your funds. Every trade is a transaction you approve in your own wallet. Your password is stored only as a salted hash.']
+  ];
+  document.getElementById('areas').innerHTML = AREAS.map(function (a, i) { return '<div class="card" id="' + a[0] + '" data-rv="' + (i % 3 + 1) + '"><div class="ic">' + a[1] + '</div><h3>' + a[2] + '</h3><p>' + a[3] + '</p></div>'; }).join('');
+  /* illustrations built from simple panes (example values) */
+  function line(seed, col) { var s = seed, v = 30, d = ''; for (var i = 0; i <= 30; i++) { s = (s * 16807) % 2147483647; v = Math.max(4, Math.min(44, v + (s / 2147483647 - .45) * 9)); d += (i ? 'L' : 'M') + (i * 10) + ' ' + (48 - v).toFixed(1); } return '<svg viewBox="0 0 300 48" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>'; }
+  var SH = {
+    a: [['Price', '$3.26', '#5eead4'], ['Holders', '13,278', '#5eead4'], ['Liquidity', '$162K', '#b794ff'], ['Top 10 hold', '38.9%', '#fb7185'], ['Volume 24h', '$4.97M', '#5eead4'], ['Net flow 3h', '−$740', '#fb7185']],
+    b: [['You', '"How is PONS doing?"', '#b794ff'], ['Agent', 'Snapshot · live', '#b794ff'], ['Price', '$0.0961', '#5eead4'], ['Market cap', '$82.6M', '#5eead4'], ['Buys / sells', '46 / 46', '#5eead4'], ['Source', 'Robinhood Chain', '#a8a1bb']],
+    c: [['You pay', '0.01 ETH', '#b794ff'], ['You get', '≈ 9.7 AMC', '#5eead4'], ['Route', 'Best of v3 + v4', '#5eead4'], ['Slippage', '1%', '#a8a1bb'], ['Signed in', 'Your wallet', '#5eead4'], ['Lumyth fee', 'None', '#a8a1bb']]
+  };
+  document.querySelectorAll('[data-shot]').forEach(function (el, k) {
+    el.innerHTML = '<div class="bar"><i></i><i></i><i></i><span>lumyth.tech · example</span></div><div class="g">' + SH[el.dataset.shot].map(function (c, i) { return '<div class="c">' + c[0] + '<b>' + c[1] + '</b>' + (i % 2 === 0 ? line(7 + i * 13 + k * 101, c[2]) : '') + '</div>'; }).join('') + '</div>';
+  });
+  fetch('/api/account/session').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (!m || !m.signedIn) return; var c = document.getElementById('ctaGo'); c.textContent = 'Open live desk'; c.href = '/app'; }).catch(function () {});
+  /* the menu follows the section on screen */
+  var pills = [].slice.call(document.querySelectorAll('.pills a'));
+  function spy() {
+    var at = 0, best = -1 / 0;
+    pills.forEach(function (p, i) { var t = document.getElementById(p.dataset.to).getBoundingClientRect().top; if (t < innerHeight * 0.4 && t > best) { best = t; at = i; } });
+    pills.forEach(function (p, i) { p.classList.toggle('on', i === at); });
+  }
+  addEventListener('scroll', spy, { passive: true }); spy();
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'none'; io.unobserve(e.target); } }); }, { threshold: .12 });
+  document.querySelectorAll('[data-rv]').forEach(function (el) { el.style.transitionDelay = (+el.dataset.rv || 0) * 90 + 'ms'; io.observe(el); });
+})();
+</script>
+</body>
+</html>

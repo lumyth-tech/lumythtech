@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumyth · Engraved moth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0912; --bg2:#110e1a; --line:#262036; --t1:#ece9f4; --t2:#9b94ae; --t3:#5f587a; --ink:#dccbff; --glow:#b794ff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--t1); font-family: Geist, system-ui, sans-serif; padding: 48px; }
+  h1 { font: 500 13px 'Geist Mono', monospace; color: var(--t2); letter-spacing: .06em; margin-bottom: 28px; }
+  .stage { display: grid; grid-template-columns: 560px 1fr; gap: 28px; align-items: stretch; }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; display: grid; place-items: center; padding: 24px; }
+  .card.light { background: #f3eee4; }
+  #emblem, #emblemLight { width: 500px; height: 500px; }
+  .side { display: grid; grid-template-rows: 1fr 1fr; gap: 28px; }
+  .lock { display: flex; align-items: center; gap: 18px; }
+  .lock svg { width: 64px; height: 64px; }
+  .wm { font: 600 46px 'Cormorant Garamond', serif; letter-spacing: .28em; color: var(--t1); padding-left: .28em; }
+  .wm small { display: block; font: 500 10px 'Geist Mono', monospace; letter-spacing: .38em; color: var(--t3); margin-top: 6px; }
+  .smalls { display: flex; gap: 22px; align-items: flex-end; }
+  .app { width: 84px; height: 84px; border-radius: 22.5%; background: radial-gradient(120% 90% at 50% 20%, #2c1760 0%, #140a2c 70%); display: grid; place-items: center; }
+  .app svg { width: 56px; height: 56px; }
+  .app.s { width: 44px; height: 44px; } .app.s svg { width: 30px; height: 30px; }
+  .cap { font: 500 11px 'Geist Mono', monospace; color: var(--t3); letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<h1>LUMYTH — ROUND 5 · ENGRAVED MOTH</h1>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="upR" d="M206 170C230 122 296 72 350 62c17-3 22 11 14 30-13 31-42 66-82 88-25 13-54 17-76 16Z"/>
+    <path id="loR" d="M206 205c30 1 66 9 80 31 10 16 2 34-14 50-14 14-20 34-18 64 1 12-7 16-13 6-10-20-14-56-22-86-5-22-11-43-13-65Z"/>
+    <clipPath id="cUp"><use href="#upR"/></clipPath>
+    <clipPath id="cLo"><use href="#loR"/></clipPath>
+    <path id="ringText" d="M200 200m-158 0a158 158 0 1 1 316 0a158 158 0 1 1-316 0"/>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b794ff" stop-opacity=".55"/><stop offset="1" stop-color="#b794ff" stop-opacity="0"/></radialGradient>
+    <!-- small-size mark: the same wing outlines, solid -->
+    <symbol id="mini" viewBox="120 40 160 330">
+      <g fill="currentColor"><use href="#upR"/><use href="#loR" opacity=".7"/><g transform="translate(400 0) scale(-1 1)"><use href="#upR"/><use href="#loR" opacity=".7"/></g></g>
+      <rect x="195" y="160" width="10" height="120" rx="5" fill="#b794ff"/>
+      <g fill="none" stroke="#b794ff" stroke-width="5" stroke-linecap="round"><path d="M197 166C190 140 178 118 162 104"/><path d="M203 166C210 140 222 118 238 104"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="card"><svg id="emblem" viewBox="0 0 400 400" role="img" aria-label="Lumyth engraved moth emblem"></svg></div>
+  <div class="side">
+    <div class="card light"><svg id="emblemLight" viewBox="0 0 400 400" style="width:300px;height:300px" aria-hidden="true"></svg></div>
+    <div class="card" style="place-items:stretch;align-content:center;gap:30px;padding:28px 32px">
+      <div class="lock"><svg viewBox="0 0 400 400" class="emb-small" aria-hidden="true"></svg><div class="wm">LUMYTH<small>DRAWN TO THE LIGHT</small></div></div>
+      <div class="smalls"><div class="app"><svg style="color:#efe7ff"><use href="#mini"/></svg></div><div class="app s"><svg style="color:#efe7ff"><use href="#mini"/></svg></div><svg style="width:16px;height:16px;color:var(--t1)"><use href="#mini"/></svg><span class="cap">SMALL SIZES USE THE SOLID MOTH</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  // parallel hatch lines over a box, at an angle, clipped by a shape
+  function hatch(parent, clip, angle, gap, w, op) {
+    var g = el('g', { 'clip-path': 'url(#' + clip + ')', stroke: 'currentColor', 'stroke-width': w, opacity: op }, parent);
+    var rad = angle * Math.PI / 180, dx = Math.cos(rad), dy = Math.sin(rad), nx = -dy, ny = dx;
+    for (var t = -420; t <= 420; t += gap) {
+      var cx = 200 + nx * t, cy = 200 + ny * t;
+      el('line', { x1: cx - dx * 420, y1: cy - dy * 420, x2: cx + dx * 420, y2: cy + dy * 420 }, g);
+    }
+    return g;
+  }
+
+  function half(parent) {
+    // wing outlines
+    el('use', { href: '#upR', fill: 'var(--bgc)', stroke: 'currentColor', 'stroke-width': 1.6 }, parent);
+    el('use', { href: '#loR', fill: 'var(--bgc)', stroke: 'currentColor', 'stroke-width': 1.6 }, parent);
+    // hatching: upper wing light, lower wing cross-hatched and darker
+    hatch(parent, 'cUp', -32, 4.2, 0.6, 0.55);
+    hatch(parent, 'cLo', -32, 3.6, 0.6, 0.6);
+    hatch(parent, 'cLo', 38, 4.4, 0.55, 0.45);
+    // a margin band along the leading edge of the upper wing
+    var band = el('g', { 'clip-path': 'url(#cUp)' }, parent);
+    el('path', { d: 'M214 162C240 118 300 76 350 68', fill: 'none', stroke: 'currentColor', 'stroke-width': 7, opacity: 0.85 }, band);
+    // veins
+    var v = el('g', { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.1 }, parent);
+    ['M208 178C250 140 300 96 350 64', 'M208 182C260 160 320 126 362 92', 'M208 186C250 184 300 170 330 150', 'M208 210C240 216 268 226 284 238', 'M208 214C236 236 256 260 270 286', 'M208 218C224 260 236 300 248 348'].forEach(function (d) { el('path', { d: d }, v); });
+    // eyespots: rings with a solid pupil
+    [[296, 118, 15], [258, 248, 9]].forEach(function (e) {
+      el('circle', { cx: e[0], cy: e[1], r: e[2] + 3, fill: 'var(--bgc)' }, parent);
+      el('circle', { cx: e[0], cy: e[1], r: e[2], fill: 'none', stroke: 'currentColor', 'stroke-width': 1.4 }, parent);
+      el('circle', { cx: e[0], cy: e[1], r: e[2] * 0.62, fill: 'none', stroke: 'currentColor', 'stroke-width': 0.9 }, parent);
+      el('circle', { cx: e[0] + 1, cy: e[1] - 1, r: e[2] * 0.3, fill: 'currentColor' }, parent);
+    });
+    // feathered antenna: a curve with barbs
+    var p = el('path', { d: 'M203 164C210 138 222 116 240 100', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.3 }, parent);
+    var L = p.getTotalLength();
+    for (var s = 6; s < L - 2; s += 3.2) {
+      var a = p.getPointAtLength(s), b = p.getPointAtLength(s + 0.5), tx = b.x - a.x, ty = b.y - a.y, m = Math.hypot(tx, ty) || 1, len = 4.5 * (1 - s / L) + 1.2;
+      el('line', { x1: a.x, y1: a.y, x2: a.x + (ty / m) * len, y2: a.y - (tx / m) * len, stroke: 'currentColor', 'stroke-width': 0.7 }, parent);
+    }
+  }
+
+  function draw(svg, opts) {
+    svg.style.color = opts.ink; svg.style.setProperty('--bgc', opts.bg);
+    // seal ring with ticks and lettering
+    var ring = el('g', { fill: 'none', stroke: 'currentColor' }, svg);
+    el('circle', { cx: 200, cy: 200, r: 190, 'stroke-width': 1.4 }, ring);
+    el('circle', { cx: 200, cy: 200, r: 184, 'stroke-width': 0.6 }, ring);
+    el('circle', { cx: 200, cy: 200, r: 146, 'stroke-width': 0.8, opacity: 0.6 }, ring);
+    for (var i = 0; i < 120; i++) {
+      var ang = i * 3 * Math.PI / 180, r1 = 184, r2 = i % 10 === 0 ? 172 : 179;
+      el('line', { x1: 200 + Math.cos(ang) * r1, y1: 200 + Math.sin(ang) * r1, x2: 200 + Math.cos(ang) * r2, y2: 200 + Math.sin(ang) * r2, 'stroke-width': i % 10 === 0 ? 1 : 0.5 }, ring);
+    }
+    if (opts.text) {
+      var t = el('text', { fill: 'currentColor', 'font-family': 'Geist Mono, monospace', 'font-size': 10.5, 'letter-spacing': 5.2 }, svg);
+      var tp = el('textPath', { href: '#ringText', startOffset: '50%', 'text-anchor': 'middle' }, t);
+      tp.textContent = 'LUMYTH · DRAWN TO THE LIGHT · ROBINHOOD CHAIN · MMXXVI · AGENTIC DESK ·';
+    }
+    // faint constellation behind the moth
+    var c = el('g', { stroke: 'currentColor', fill: 'currentColor', opacity: 0.35 }, svg);
+    var stars = [[92, 150], [118, 112], [150, 96], [300, 300], [326, 262], [116, 300], [92, 262]];
+    [[0, 1], [1, 2], [3, 4], [5, 6]].forEach(function (p) { el('line', { x1: stars[p[0]][0], y1: stars[p[0]][1], x2: stars[p[1]][0], y2: stars[p[1]][1], 'stroke-width': 0.5, 'stroke-dasharray': '1.5 3' }, c); });
+    stars.forEach(function (s) { el('circle', { cx: s[0], cy: s[1], r: 1.4 }, c); });
+    // the light the moth flies toward: an engraved sun with rays
+    if (opts.glow) el('circle', { cx: 200, cy: 78, r: 34, fill: 'url(#halo)' }, svg);
+    var sun = el('g', { stroke: opts.accent, fill: 'none' }, svg);
+    for (var k = 0; k < 24; k++) {
+      var a2 = k * 15 * Math.PI / 180, ra = 8, rb = k % 2 ? 15 : 21;
+      el('line', { x1: 200 + Math.cos(a2) * ra, y1: 78 + Math.sin(a2) * ra, x2: 200 + Math.cos(a2) * rb, y2: 78 + Math.sin(a2) * rb, 'stroke-width': 0.8 }, sun);
+    }
+    el('circle', { cx: 200, cy: 78, r: 5, fill: opts.accent, stroke: 'none' }, sun);
+    // wings: right half, mirrored for the left
+    var right = el('g', {}, svg); half(right);
+    var left = el('g', { transform: 'translate(400 0) scale(-1 1)' }, svg); half(left);
+    // body: thorax and segmented abdomen, with a candle wick through it in the accent colour
+    var body = el('g', { stroke: 'currentColor' }, svg);
+    el('line', { x1: 200, y1: 150, x2: 200, y2: 300, stroke: opts.accent, 'stroke-width': 1.4 }, body);
+    el('ellipse', { cx: 200, cy: 176, rx: 9.5, ry: 15, fill: opts.bg, 'stroke-width': 1.3 }, body);
+    for (var j = 0; j < 7; j++) el('line', { x1: 193, y1: 168 + j * 3, x2: 207, y2: 168 + j * 3, 'stroke-width': 0.6, opacity: 0.7 }, body);
+    for (var n = 0; n < 8; n++) {
+      var y = 198 + n * 10, rx = 8.5 - n * 0.75;
+      el('ellipse', { cx: 200, cy: y, rx: rx, ry: 5.4, fill: opts.bg, 'stroke-width': 1.1 }, body);
+    }
+    el('rect', { x: 196.5, y: 206, width: 7, height: 34, rx: 2, fill: opts.accent, stroke: 'none', opacity: 0.95 }, body);
+    el('circle', { cx: 200, cy: 160, r: 5.5, fill: opts.bg, 'stroke-width': 1.2 }, body);
+  }
+
+  draw(document.getElementById('emblem'), { ink: '#dccbff', bg: '#110e1a', accent: '#b794ff', text: false, glow: true });
+  draw(document.getElementById('emblemLight'), { ink: '#2a1458', bg: '#f3eee4', accent: '#6d3fd6', text: false, glow: false });
+  draw(document.querySelector('.emb-small'), { ink: '#dccbff', bg: '#110e1a', accent: '#b794ff', text: false, glow: false });
+})();
+</script>
+</body>
+</html>

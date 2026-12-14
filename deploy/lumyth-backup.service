@@ -1,0 +1,6 @@
+[Unit]
+Description=Lumyth data backup
+
+[Service]
+Type=oneshot
+ExecStart=/opt/lumyth/deploy/backup.sh

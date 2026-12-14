@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumyth · Sign-ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { background: var(--bg); }
+  .top { height: 56px; display: flex; align-items: center; gap: 18px; padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .top .sp { flex: 1; } .top a.l { color: var(--t2); font-size: 13px; } .top a.l:hover { color: var(--t1); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .sub { color: var(--t2); font-size: 14px; margin: 0 0 28px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--bg2); }
+  .stat .k { font: 11px var(--mono); color: var(--t3); text-transform: uppercase; letter-spacing: .08em; }
+  .stat .v { font-size: 26px; font-weight: 600; margin-top: 4px; }
+  .bar { display: flex; gap: 10px; margin-bottom: 12px; }
+  .bar input { flex: 1; min-width: 0; height: 36px; border-radius: 6px; border: 1px solid var(--line2); background: var(--bg3); color: var(--t1); padding: 0 12px; font: 13px var(--sans); outline: none; }
+  .bar input:focus { border-color: var(--accent); }
+  .bar .btn { height: 36px; }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+  th:first-child { width: 48px; } th:nth-child(3) { width: 170px; } th:nth-child(4) { width: 90px; } th:last-child { width: 40px; }
+  td.pw { font-size: 12px; } td.pw .y { color: var(--gain); } td.pw .no { color: var(--t3); }
+  th { text-align: left; font: 11px var(--mono); color: var(--t3); text-transform: uppercase; letter-spacing: .08em; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  td { padding: 11px 12px; border-bottom: 1px solid var(--line); }
+  td.n { color: var(--t3); font-family: var(--mono); width: 48px; } td.t { color: var(--t2); font-family: var(--mono); white-space: nowrap; }
+  td.x { width: 40px; text-align: right; }
+  td.x button { background: none; border: 0; color: var(--t3); cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 4px; }
+  td.x button:hover { color: var(--loss); background: var(--bg3); }
+  tr:hover td { background: rgba(183,148,255,.03); }
+  .empty { text-align: center; color: var(--t3); padding: 48px 0; }
+  .err { color: var(--loss); font-size: 13px; margin: 8px 0; min-height: 18px; }
+  td.e { word-break: break-all; }
+  @media (max-width: 600px) {
+    .top { padding: 0 14px; gap: 12px; } .top .logo { letter-spacing: .18em; } .sm-hide { display: none; }
+    .wrap { padding: 28px 14px 60px; } .stats { gap: 8px; } .stat { padding: 10px 12px; } .stat .v { font-size: 20px; } .stat .k { font-size: 9px; }
+    th, td { padding: 10px 6px; } td.n { width: 28px; } td.t { white-space: normal; font-size: 11px; width: 92px; } th:nth-child(3) { width: 92px; } th:nth-child(4) { width: 58px; }
+  }
+</style>
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="logo"><svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>LUMYTH</a>
+  <span class="sp"></span>
+  <a class="l" href="/app">Desk</a>
+  <a class="btn" href="/api/signups.csv"><span class="sm-hide">Download&nbsp;</span>CSV</a>
+</header>
+<main class="wrap">
+  <h1>Sign-ups</h1>
+  <p class="sub">Everyone who signed up with their email on lumyth.tech.</p>
+  <div class="stats">
+    <div class="stat"><div class="k">Total</div><div class="v" id="sTotal">—</div></div>
+    <div class="stat"><div class="k">Last 24h</div><div class="v" id="sDay">—</div></div>
+    <div class="stat"><div class="k">Last 7 days</div><div class="v" id="sWeek">—</div></div>
+  </div>
+  <div class="bar"><input id="q" type="search" aria-label="Search email" placeholder="Search email" autocomplete="off"><button class="btn" id="refresh" type="button">Refresh</button></div>
+  <div class="err" id="err" role="alert"></div>
+  <table>
+    <thead><tr><th>#</th><th>Email</th><th>Signed up</th><th>Password</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<script src="crystal.js"></script>
+<script>
+(function () {
+  var all = [], $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function when(iso) { var d = new Date(iso); return d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); }
+  function api(path, method) {
+    return fetch('/api/' + path, method ? { method: method } : undefined).then(function (r) {
+      if (r.status === 401) { location.replace('/login'); throw new Error('Login required'); }
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.statusText); return j; });
+    });
+  }
+  function render() {
+    var q = $('q').value.trim().toLowerCase(), list = all.filter(function (s) { return !q || s.email.indexOf(q) >= 0; }), now = Date.now();
+    $('sTotal').textContent = all.length;
+    $('sDay').textContent = all.filter(function (s) { return now - Date.parse(s.at) < 864e5; }).length;
+    $('sWeek').textContent = all.filter(function (s) { return now - Date.parse(s.at) < 7 * 864e5; }).length;
+    $('rows').innerHTML = list.length ? list.map(function (s, i) {
+      return '<tr><td class="n">' + (all.length - all.indexOf(s)) + '</td><td class="e">' + esc(s.email) + '</td><td class="t">' + esc(when(s.at)) + '</td><td class="pw">' + (s.hasPassword ? '<span class="y">Set</span>' : '<span class="no">Not yet</span>') + '</td><td class="x"><button title="Remove" data-e="' + esc(s.email) + '">×</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" class="empty">' + (all.length ? 'No email matches.' : 'No sign-ups yet.') + '</td></tr>';
+  }
+  function load() { $('err').textContent = ''; return api('signups').then(function (j) { all = j; render(); }).catch(function (e) { $('err').textContent = e.message; }); }
+  $('q').addEventListener('input', render);
+  $('refresh').addEventListener('click', load);
+  $('rows').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-e]'); if (!b) return;
+    var email = b.getAttribute('data-e');
+    if (!confirm('Remove ' + email + ' from the sign-up list? This cannot be undone.')) return;
+    api('signups/' + encodeURIComponent(email), 'DELETE').then(load).catch(function (er) { $('err').textContent = er.message; });
+  });
+  if (window.Crystal) Crystal.drawMarks();
+  load(); setInterval(function () { if (!document.hidden) load(); }, 30000);
+})();
+</script>
+</body>
+</html>

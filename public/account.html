@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumyth · Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/account.css">
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/brand/lumyth-emblem-dark.svg" alt=""><span>LUMYTH</span></a>
+  <h1>Your account</h1>
+  <p class="sub">Your Lumyth account.</p>
+  <a class="go" href="/app" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:0 0 18px">Open live desk</a>
+  <div class="card"><div class="k">Email</div><div class="v" id="aEm">—</div></div>
+  <div class="card"><div class="k">Member since</div><div class="v" id="aAt">—</div></div>
+  <form class="card" id="f">
+    <h2>Change password</h2>
+    <label for="cur">Current password</label><input id="cur" type="password" autocomplete="current-password" required>
+    <label for="nx">New password</label><input id="nx" type="password" autocomplete="new-password" minlength="8" required>
+    <button class="go" type="submit">Update password</button>
+    <div class="msg" id="m" role="alert"></div>
+  </form>
+  <div class="row"><a class="ln" href="/">← lumyth.tech</a><button class="ghost" id="out" type="button">Sign out</button></div>
+  <details class="card" style="margin-top:22px"><summary style="cursor:pointer;color:var(--t2);font-size:13px">Delete account</summary>
+    <form id="fDel"><p class="sub" style="text-align:left;margin:10px 0 0">This removes your email and password from Lumyth for good.</p>
+    <label for="dpw">Password</label><input id="dpw" type="password" autocomplete="current-password" required>
+    <button class="go" type="submit" style="background:var(--loss)">Delete my account</button><div class="msg" id="mDel" role="alert"></div></form>
+  </details>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function req(path, body) {
+    return fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined)
+      .then(function (r) { if (r.status === 401 && !body) { location.replace('/signin'); throw new Error(''); } return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong'); return j; }); });
+  }
+  req('/api/account/me').then(function (a) {
+    $('aEm').textContent = a.email;
+    $('aAt').textContent = new Date(a.signedUpAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+  }).catch(function () {});
+  $('f').onsubmit = function (e) {
+    e.preventDefault(); var b = this.querySelector('.go'), m = $('m'); b.disabled = true; m.className = 'msg'; m.textContent = '';
+    req('/api/account/password', { current: $('cur').value, next: $('nx').value })
+      .then(function () { m.className = 'msg ok'; m.textContent = 'Password updated. Other devices are signed out.'; $('cur').value = $('nx').value = ''; b.disabled = false; })
+      .catch(function (er) { m.className = 'msg err'; m.textContent = er.message; b.disabled = false; });
+  };
+  $('fDel').onsubmit = function (e) {
+    e.preventDefault(); if (!confirm('Delete your Lumyth account? This cannot be undone.')) return;
+    var m = $('mDel'); m.className = 'msg'; m.textContent = '';
+    req('/api/account/delete', { password: $('dpw').value }).then(function () { location.replace('/'); })
+      .catch(function (er) { m.className = 'msg err'; m.textContent = er.message; });
+  };
+  $('out').onclick = function () { req('/api/account/logout', {}).then(function () { location.replace('/'); }); };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumyth · Your own agentic trading floor</title>
+<meta name="description" content="Lumyth is a live trading desk for Robinhood Chain: price, live trades, holders, KOL activity and an AI agent for any token, with swaps signed in your own wallet.">
+<link rel="canonical" href="https://lumyth.tech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lumyth">
+<meta property="og:url" content="https://lumyth.tech/">
+<meta property="og:title" content="Lumyth · Your own agentic trading floor">
+<meta property="og:description" content="A live trading desk for Robinhood Chain: live trades, holders, KOL activity and an AI agent for any token. Swaps signed in your own wallet.">
+<meta property="og:image" content="https://lumyth.tech/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <a href="/" data-to="top" class="logo"><svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>LUMYTH</a>
+  <div class="nav-r">
+    <a class="lnk" href="/docs">Docs</a>
+    <button class="theme-btn" id="themeBtn" aria-label="Switch between the light and the dark look">
+      <svg class="i-moon" viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5 6 6 0 1 0 13.5 10.2z"/></svg>
+      <svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg>
+    </button>
+    <a href="/signin" class="btn" id="navAcct">Sign in</a>
+  </div>
+</nav>
+
+<!-- ============ HERO: the crystal, then the desk ============ -->
+<section id="hero">
+  <div class="pin" id="heroPin">
+    <div class="hero-head" id="heroHead">
+      <h1>Your own agentic trading floor.<br><span>Research, ask and swap on one screen.</span></h1>
+      <div class="sess"><span id="sess">Live data from Robinhood Chain</span><span class="dot"> · </span><a href="/signup" data-to="access" data-go style="text-decoration:underline">sign up free →</a></div>
+    </div>
+
+    <div class="desk" id="desk" data-frame>
+      <div class="d-top">
+        <svg class="mark" data-mark="light" viewBox="0 0 100 120" style="width:12px;height:14px"></svg>
+        <span><span class="lab">Workspace</span><b id="wsName">Main</b></span><span class="sep">›</span>
+        <span><span class="lab">Token</span><b id="bdName">none yet</b></span>
+        <div class="d-search" data-frame><i></i>Search token or paste contract</div>
+        <span class="d-clock"><span id="dMode">EXAMPLE</span> · <span id="clock">12:15</span></span>
+        <span class="d-w">Panes ▾</span>
+      </div>
+      <div class="d-body">
+        <aside class="d-aside" data-frame>
+          <div class="d-tabs"><span class="on">✦ Agent</span></div>
+          <div class="chat" id="chat"></div>
+          <div class="sugg" id="sugg"><span data-frame id="sugg1">How is PONS doing?</span><span data-frame>Who are the biggest traders?</span></div>
+          <div class="d-input" data-frame><span class="txt" id="dIn">Ask about any token</span><span class="send"><i></i></span></div>
+          <div class="d-agent">Answers come from live data</div>
+        </aside>
+        <div class="d-main">
+          <div class="blank" id="blank">
+            <svg class="mk mark" data-mark="light" id="deskMark" viewBox="0 0 100 120"></svg>
+            <h4>Which token do you want to look at?</h4>
+            <p>Search for one, or ask the agent about it.</p>
+            <div class="ask" data-frame><span>› Name, symbol or contract</span><b>Search</b></div>
+            <div class="tl">WHAT YOU GET FOR EVERY TOKEN</div>
+            <div class="tpls">
+              <div class="tpl" data-frame><div class="th"><i></i><i></i><i></i></div><b>Price</b><small>Candles from 5 minutes to 1 day</small></div>
+              <div class="tpl" data-frame><div class="th"><i></i><i></i><i></i></div><b>Holders</b><small>Count, and how much the top wallets hold</small></div>
+              <div class="tpl" data-frame><div class="th"><i></i><i></i><i></i></div><b>Traders</b><small>Flow, biggest traders, KOL wallets</small></div>
+              <div class="tpl" data-frame><div class="th"><i></i><i></i><i></i></div><b>Swap</b><small>Quote it, sign it in your own wallet</small></div>
+            </div>
+          </div>
+          <div class="board" id="board">
+            <div class="pane p-price" data-p="1"><div class="ph"><span id="pxName">PONS · Price</span> <span class="tf">5m</span></div><div class="big" id="pxBig">$1.87<small>+3.1%</small></div><svg class="ch" id="chPrice" preserveAspectRatio="none"></svg></div>
+            <div class="pane p-mcap" data-p="1"><div class="ph">Market cap <span class="tf">24h</span></div><div class="big" id="mcapBig">$1.87B<small>+12.4%</small></div><svg class="ch" id="chMcap" preserveAspectRatio="none"></svg></div>
+            <div class="pane p-hold" data-p="1"><div class="ph"><span id="holdName">Holders</span> <span class="tf" id="holdTf">24h</span></div><div class="big" id="holdBig">8,214<small>+3.1%</small></div><svg class="ch" id="chHold" preserveAspectRatio="none"></svg></div>
+            <div class="pane p-flow" data-p="1"><div class="ph">Buy / sell flow <span class="tf" id="flowTf">1m</span></div><div class="big" id="flowBig">+$21.4K<small class="n">net buy</small></div><svg class="ch" id="chFlow" preserveAspectRatio="none"></svg></div>
+            <div class="row3">
+              <div class="pane" data-p="2"><div class="ph" id="clusName">Holder concentration</div><div class="big" id="clusBig">31%<small class="n">in 1 bundle</small></div><svg class="ch" id="chClus" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid meet"></svg></div>
+              <div class="pane" data-p="2"><div class="ph"><span id="smartName">Large trades</span><span class="tf" id="smartTf">5m</span></div><div class="big" id="smartBig">14<small>+6</small></div><svg class="ch" id="chSmart" preserveAspectRatio="none"></svg></div>
+              <div class="pane" data-p="2"><div class="ph">Swap <span class="tf">quote</span></div><div class="big">0.01 ETH<small class="n">you pay</small></div>
+                <div class="sw" id="swBox"><div><span>You get</span><b>a live quote</b></div><div><span>Route</span><b>Uniswap v3 or v4</b></div><div><span>Lumyth fee</span><b>None</b></div><div><span>Signed in</span><b>Your wallet</b></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="side-tabs"><span class="b">BUY</span><span class="s">SELL</span></div>
+      </div>
+    </div>
+
+    <canvas id="introCanvas"></canvas>
+    <div class="hint" id="hint">Your own agentic trading floor.</div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="trk" id="tape"></div></div>
+
+<!-- ============ AGAINST: the old screen as noise ============ -->
+<section class="scene" id="against" data-scene="against" data-h="230">
+  <div class="pin">
+    <div class="head ruled">
+      <div class="eyebrow">The way it is</div>
+      <h2 class="h2">The market is noisy. Drop the dead weight.</h2>
+    </div>
+    <pre id="ascii"></pre>
+    <div class="statement" id="statement"></div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="scene" id="how" data-scene="how" data-h="380">
+  <div class="pin">
+    <div class="grid">
+      <div class="how-l">
+        <div class="ruled">
+          <div class="eyebrow">How it works</div>
+          <h2 class="h2">Find it. Read it.<br>Ask it. Swap it.</h2>
+        </div>
+        <div class="steps" id="steps">
+          <button class="step on" type="button"><span class="n">01</span><span><b>Find a token</b><i>Search Robinhood Chain by name, symbol or contract.</i></span></button>
+          <button class="step" type="button"><span class="n">02</span><span><b>Read the desk</b><i>Price chart, market data, holders, flow, biggest traders, KOL wallets and live trades, saved in as many workspaces as you need.</i></span></button>
+          <button class="step" type="button"><span class="n">03</span><span><b>Ask the agent</b><i>Ask in plain words. It looks up live data before it answers, and it never trades for you.</i></span></button>
+          <button class="step" type="button"><span class="n">04</span><span><b>Swap from your wallet</b><i>New Pons tokens trade on their curve, the rest on the Uniswap v3 or v4 route that pays the most. You sign it in your own wallet.</i></span></button>
+        </div>
+        <a href="/signup" data-to="access" data-go class="btn lg how-cta">Sign up free</a>
+      </div>
+      <div class="rd" id="rd" data-step="0" aria-hidden="true">
+        <div class="rd-top">
+          <svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>
+          <span class="rd-tok"><b id="rdSym">—</b><small id="rdAddr"></small></span>
+          <div class="rd-search"><span class="caret" id="rdQ"></span><div class="rd-res" id="rdRes"></div></div>
+          <span class="rd-live"><i></i><span id="rdMode">live</span></span>
+        </div>
+        <div class="rd-body">
+          <div class="rd-agent" data-f="2">
+            <div class="rd-h">✦ Agent</div>
+            <div class="rd-chat"><div class="rd-me" id="rdMe" hidden></div><div class="rd-a" id="rdA" hidden></div></div>
+            <div class="rd-in"><span class="caret" id="rdAsk">Ask about any token</span><i></i></div>
+          </div>
+          <div class="rd-board" data-f="1">
+            <div class="rp rp-price"><div class="rd-h">Price <u>5m</u></div><div class="rd-big" id="rdPx">—</div><div class="rd-ch" id="rdChart"></div></div>
+            <div class="rp"><div class="rd-h">Market</div><div class="rd-stats" id="rdStats"></div></div>
+            <div class="rp"><div class="rd-h">Holders</div><div class="rd-big" id="rdHold">—</div><div class="rd-dist" id="rdDist"></div></div>
+            <div class="rp"><div class="rd-h">Buy / sell flow</div><div class="rd-big" id="rdFlowN">—</div><div class="rd-ch" id="rdFlow"></div></div>
+            <div class="rp"><div class="rd-h">Recent trades</div><div class="rd-tape" id="rdTape"></div></div>
+          </div>
+          <div class="rd-trade" data-f="3">
+            <div class="rd-bs"><b>BUY</b><span>SELL</span></div>
+            <div class="rd-f"><small>You pay (ETH)</small><b>0.01</b></div>
+            <div class="rd-f"><small>Slippage %</small><b>1</b></div>
+            <div class="rd-q" id="rdQuote"></div>
+            <div class="rd-go">Sign in your wallet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO ============ -->
+<section class="scene" id="who" data-scene="who" data-h="250">
+  <div class="pin" id="whoPin">
+    <div class="grid">
+      <div class="ruled" style="align-self:start">
+        <div class="eyebrow">Who it is for</div>
+        <h2 class="h2">I don't chase markets.<br>I run a floor.</h2>
+        <p class="lead">For traders on Robinhood Chain who want the whole picture of a token before they buy it.</p>
+      </div>
+      <div class="vstage" id="vstage">
+        <div class="vtrack" id="vtrack">
+          <div class="val"><div class="k">01 / 04</div><h3>Intelligence</h3><p>Price, holders, KOL wallets and every recent trade, for any token on the chain.</p></div>
+          <div class="val"><div class="k">02 / 04</div><h3>Individuality</h3><p>Unlimited workspaces. Each keeps its own token and its own panes.</p></div>
+          <div class="val"><div class="k">03 / 04</div><h3>Answers</h3><p>An agent that reads the live data first and explains it in plain words.</p></div>
+          <div class="val"><div class="k">04 / 04</div><h3>Control</h3><p>You sign every swap in your own wallet. Nothing moves without you.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="left ruled" data-rv>
+    <div class="eyebrow">Questions</div>
+    <h2 class="h2">Asked before you ask.</h2>
+  </div>
+  <div id="faqList"></div>
+</section>
+
+<!-- ============ ACCESS ============ -->
+<section class="scene" id="access" data-scene="access" data-h="115">
+  <div class="pin">
+    <div class="close-emblem" id="closeEmblem"><img src="/brand/lumyth-emblem-dark.svg" alt="" width="260" height="260"></div>
+    <div class="close-copy" id="closeCopy">
+      <h2>Your own agentic<br>trading floor.</h2>
+      <p class="sub">The market got faster. You don't have to.</p>
+      <form class="form" id="form" novalidate>
+        <input type="email" name="email" required placeholder="you@desk.com" aria-label="Email">
+        <button class="btn lg" type="submit">Sign up</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <a href="/" data-to="top" class="logo"><svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>LUMYTH</a>
+      <p>The desk on this page shows live Robinhood Chain data. Swaps are signed in your own wallet. Not financial advice.</p>
+    </div>
+    <div><h5>Product</h5><a href="/signin">Sign in</a><a href="/" data-to="how">How it works</a><a href="/docs">Docs</a></div>
+    <div><h5>Legal</h5><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+  <div class="fbot"><span>© 2026 Lumyth</span><span>Lumyth gives no investment advice. Trading carries risk.</span></div>
+</footer>
+
+<script src="crystal.js"></script>
+<script src="moth.js"></script>
+<script src="how.js"></script>
+<script src="desk.js"></script>
+<script src="links.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

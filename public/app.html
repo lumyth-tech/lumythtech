@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumyth · Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.getItem('amx-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="app">
+
+<h1 class="sr">Lumyth desk</h1>
+<header class="a-top">
+  <a href="/" class="logo"><svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>LUMYTH</a>
+  <div class="a-tok" id="tokHead"><span class="sym">—</span><span class="addr mono"></span></div>
+  <div class="a-search">
+    <input id="q" type="search" aria-label="Search token or paste contract" placeholder="Search token or paste contract (Robinhood Chain)" autocomplete="off" spellcheck="false">
+    <div class="a-results" id="results"></div>
+  </div>
+  <a class="a-link owner-only" href="/signups">Sign-ups</a>
+  <a class="a-link member-only" href="/account">Account</a>
+  <div class="a-chain mono" id="chainInfo"><i></i>connecting…</div>
+  <button class="btn" id="walletBtn">Connect wallet</button>
+</header>
+
+<main class="a-body">
+  <aside class="a-aside">
+    <nav class="a-tabs" id="tabs">
+      <button data-tab="agent" class="on">✦ Agent</button>
+      <button data-tab="auto" class="owner-only">Automations</button>
+      <button data-tab="orders" class="owner-only">Orders <b id="pendCount"></b></button>
+    </nav>
+
+    <section class="tab on" data-tab="agent">
+      <div class="a-chat" id="chat">
+        <div class="msg ai"><span class="owner-only">Ask about any Robinhood Chain token, or describe an automation. I read live chain and DEX data; I can draft rules but I never trade for you.</span><span class="member-only">Ask about any Robinhood Chain token. I read live chain and DEX data and explain what I see. I never trade for you, and nothing I say is financial advice.</span>
+          <div class="chips"><button class="chip" data-ask="How is PONS doing?">How is PONS doing?</button><button class="chip" data-ask="Who are the biggest traders on this token in the last hour?">Biggest traders</button><button class="chip" data-ask="Make a rule: buy 0.005 ETH when this token drops 5% in an hour, stop-loss 6%, take-profit 10%">Draft a dip-buy rule</button></div>
+        </div>
+      </div>
+      <form class="a-input" id="ask"><input id="askIn" aria-label="Ask the agent" placeholder="Tell Lumyth what to show or watch" autocomplete="off"><button type="submit" aria-label="Send"><i></i></button></form>
+      <div class="a-engine mono" id="engineNote"></div>
+    </section>
+
+    <section class="tab" data-tab="auto">
+      <div class="a-scroll">
+        <form class="rform" id="ruleForm">
+          <div class="rf-h">New rule for <b id="rfTok">—</b></div>
+          <label>When
+            <select name="type">
+              <option value="pct_move">price moves by %</option>
+              <option value="price_below">price falls below $</option>
+              <option value="price_above">price rises above $</option>
+              <option value="whale_convergence">wallets converge (whales buy)</option>
+            </select>
+          </label>
+          <div class="rf-row" data-for="pct_move"><label>Move %<input name="pct" type="number" step="any" value="-5"></label><label>in minutes<input name="win" type="number" value="60"></label></div>
+          <div class="rf-row" data-for="price"><label>Price $<input name="price" type="number" step="any"></label></div>
+          <div class="rf-row" data-for="whale_convergence"><label>Wallets ≥<input name="wallets" type="number" value="3"></label><label>each buys ≥ $<input name="minUsd" type="number" value="500"></label><label>within min<input name="wwin" type="number" value="30"></label></div>
+          <div class="rf-row"><label>Buy ETH<input name="amount" type="number" step="any" value="0.005"></label><label>Cooldown min<input name="cool" type="number" value="60"></label></div>
+          <div class="rf-row"><label>Stop-loss %<input name="sl" type="number" step="any" value="6"></label><label>Take-profit %<input name="tp" type="number" step="any" value="12"></label><label>Trail %<input name="tr" type="number" step="any" placeholder="off"></label></div>
+          <div class="rf-row"><label>Daily loss cap ETH<input name="dl" type="number" step="any" value="0.01"></label></div>
+          <div class="rf-act"><button type="button" class="ghost" id="btBtn">Backtest</button><button type="submit" class="btn">Save as draft</button></div>
+          <div class="bt" id="btOut"></div>
+        </form>
+        <div class="rlist" id="ruleList"></div>
+      </div>
+    </section>
+
+    <section class="tab" data-tab="orders">
+      <div class="a-scroll">
+        <div class="sec-h">Waiting for your signature</div>
+        <div id="orderList" class="olist"></div>
+        <div class="sec-h">Engine log</div>
+        <div id="logList" class="loglist mono"></div>
+      </div>
+    </section>
+  </aside>
+
+  <div class="a-board" id="board">
+    <div class="a-ws" id="wsBar">
+      <div class="ws-tabs" id="wsTabs"></div>
+      <button class="ws-add" id="wsAdd" title="New workspace" aria-label="New workspace">+</button>
+      <div class="ws-panes"><button class="ws-pbtn" id="wsPanesBtn" aria-expanded="false">Panes</button><div class="ws-menu" id="wsMenu"></div></div>
+    </div>
+    <div class="pane p-price in" data-pane="price">
+      <div class="ph"><span><span id="pSym">—</span> · Price</span>
+        <span class="tfs" id="tfs"><button data-tf="minute:5" class="on">5m</button><button data-tf="minute:15">15m</button><button data-tf="hour:1">1h</button><button data-tf="hour:4">4h</button><button data-tf="day:1">1d</button></span></div>
+      <div class="big" id="pxBig">—<small id="pxCh"></small><span class="src mono" id="pxSrc"></span></div>
+      <div class="chwrap"><svg class="ch" id="chPrice"></svg><div class="tip mono" id="tip"></div></div>
+    </div>
+    <div class="pane in" data-pane="market">
+      <div class="ph">Market <span class="tf">live</span></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="pane in" data-pane="holders">
+      <div class="ph">Holders</div>
+      <div class="big" id="hCount">—</div>
+      <div class="dist" id="hDist"></div>
+    </div>
+    <div class="pane in" data-pane="flow">
+      <div class="ph">Buy / sell flow <span class="tf">5m buckets</span></div>
+      <div class="big" id="flowBig">—</div>
+      <svg class="ch" id="chFlow"></svg>
+    </div>
+    <div class="pane in" data-pane="traders">
+      <div class="ph">Biggest traders <span class="tf" id="wSrc">last 300 trades</span></div>
+      <div class="tbl" id="whales"></div>
+    </div>
+    <div class="pane in" data-pane="kol">
+      <div class="ph">KOL activity</div>
+      <div class="kol-sum mono" id="kolSum"></div>
+      <div class="tbl" id="kols"></div>
+    </div>
+    <div class="pane in" data-pane="trades">
+      <div class="ph">Recent trades <span class="tf">live</span></div>
+      <div class="tbl" id="tape"></div>
+    </div>
+  </div>
+
+  <aside class="a-trade">
+    <div class="side" id="side"><button data-side="buy" class="on b">BUY</button><button data-side="sell" class="s">SELL</button></div>
+    <label class="amt"><span id="amtLab">You pay (ETH)</span><input id="amt" type="number" step="any" min="0" value="0.001"></label>
+    <div class="quick" id="quick"></div>
+    <label class="slip">Slippage %<input id="slip" type="number" step="0.1" min="0.1" max="30" value="1"></label>
+    <div class="qbox mono" id="qbox">Enter an amount</div>
+    <button class="btn lg exec" id="exec" disabled>Connect wallet</button>
+    <div class="bal mono" id="bal"></div>
+    <div class="txs mono" id="txs"></div>
+    <p class="fine">Swaps go through Uniswap v3, v4 or the Pons curve on Robinhood Chain and are signed in your wallet. Lumyth never holds your keys. Not financial advice.</p>
+  </aside>
+</main>
+
+<script src="crystal.js"></script>
+<script src="app-desk.js"></script>
+</body>
+</html>
