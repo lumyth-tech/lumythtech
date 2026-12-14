@@ -32,7 +32,9 @@ async function readBody(req) {
   let size = 0; const chunks = [];
   for await (const c of req) { size += c.length; if (size > 200000) throw httpError(413, 'Body too large'); chunks.push(c); }
   if (!chunks.length) return {};
-  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw httpError(400, 'Body must be JSON'); }
+  let body; try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { /* answered below */ }
+  if (!body || typeof body !== 'object') throw httpError(400, 'Body must be JSON');
+  return body;
 }
 
 const routes = [];
@@ -52,11 +54,13 @@ on('GET', '/api/status', async ({ req }) => {
     agent: { model: ENV.ANTHROPIC_MODEL, credentials: !!process.env.ANTHROPIC_API_KEY || 'auto' },
   };
 });
-on('GET', '/api/search', async ({ q }) => market.searchTokens(String(q.get('q') || '').slice(0, 64)));
+on('GET', '/api/search', async ({ q }) => (q.get('q') || '').trim() ? market.searchTokens(q.get('q').trim().slice(0, 64)) : []);
 on('GET', '/api/top', async () => market.topPools());
+const NOT_TOKEN = /returned no data \("0x"\)/; // the chain's answer when an address has no token contract
 on('GET', '/api/token/:addr', async ({ p }) => {
   const token = checkAddress(p.addr);
-  const [snap, pools, meta, info] = await Promise.all([snapshot(token, { light: true }), market.tokenPools(token).catch(() => []), tokenMeta(token).catch(() => null), market.tokenInfo(token, { withHolders: false }).catch(() => null)]);
+  const [snap, pools, meta, info] = await Promise.all([snapshot(token, { light: true }), market.tokenPools(token).catch(() => []), tokenMeta(token).catch(e => (NOT_TOKEN.test(e.message) ? false : null)), market.tokenInfo(token, { withHolders: false }).catch(() => null)]);
+  if (meta === false && !snap.symbol) throw httpError(404, 'This address is not a token on Robinhood Chain');
   return { ...snap, symbol: snap.symbol || meta?.symbol, name: snap.name || meta?.name, decimals: meta?.decimals, totalSupply: meta?.totalSupply, pools: pools.slice(0, 6), image: info?.image || null };
 });
 on('GET', '/api/price/:addr', async ({ p }) => (await livePrice(p.addr)) || (() => { throw httpError(404, 'No pool to read a price from'); })());
@@ -162,7 +166,14 @@ function serveStatic(req, res, pathname, version = null) {
   });
 }
 
-const server = http.createServer(async (req, res) => {
+// One bad request must never stop the server for everyone else.
+const server = http.createServer((req, res) => handle(req, res).catch(e => {
+  const bad = e instanceof URIError || /^ERR_INVALID_(URL|ARG_VALUE)$/.test(e.code);
+  if (!bad) console.error(req.method, String(req.url).split('?')[0].slice(0, 120), e.message);
+  if (res.headersSent) return res.end();
+  res.writeHead(bad ? 400 : 500, { 'content-type': 'text/plain; charset=utf-8' }); res.end(bad ? 'Bad request' : 'Something went wrong');
+}));
+async function handle(req, res) {
   const url = new URL(req.url, 'http://localhost');
   if (!url.pathname.startsWith('/api/')) {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
@@ -235,14 +246,18 @@ const server = http.createServer(async (req, res) => {
       if (out instanceof Error) throw out;
       return json(res, 200, out);
     } catch (e) {
+      if (NOT_TOKEN.test(e.message)) return json(res, 404, { error: 'This address is not a token on Robinhood Chain' });
       const status = e.status || (/429|rate/i.test(e.message) ? 429 : 502);
       if (status >= 500) console.error(req.method, url.pathname, e.shortMessage || e.message);
       return json(res, status, { error: String(e.shortMessage || e.message).split('\n')[0].slice(0, 300) });
     }
   }
   json(res, 404, { error: 'No such endpoint' });
-});
+}
 
+// Keeps the home page figures ready, so nobody waits for them.
+const warm = () => showcase().then(() => 9 * 60e3, () => 30e3).then(ms => setTimeout(warm, ms).unref());
+warm();
 tape.start();
 server.listen(ENV.PORT, '127.0.0.1', () => {
   console.log(`Lumyth on http://localhost:${ENV.PORT}  (Robinhood Chain ${CHAIN.id} via ${new URL(ENV.RPC_URL).host})`);

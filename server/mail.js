@@ -13,9 +13,9 @@ function layout(title, body, cta, link, foot) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#110e1a;border:1px solid #262036;border-radius:12px;padding:36px 32px">
 <tr><td style="font-family:Georgia,serif;font-size:20px;letter-spacing:6px;color:#dccbff;padding-bottom:24px">LUMYTH</td></tr>
 <tr><td style="font-size:20px;font-weight:bold;padding-bottom:10px">${esc(title)}</td></tr>
-<tr><td style="font-size:14px;line-height:22px;color:#9b94ae;padding-bottom:26px">${body}</td></tr>
+<tr><td style="font-size:14px;line-height:22px;color:#a8a1bb;padding-bottom:26px">${body}</td></tr>
 <tr><td><a href="${esc(link)}" style="display:inline-block;background:#ece9f4;color:#0b0912;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:8px">${esc(cta)}</a></td></tr>
-<tr><td style="font-size:12px;line-height:18px;color:#5f587a;padding-top:26px">${foot}<br><br>Or paste this link into your browser:<br><span style="color:#9b94ae;word-break:break-all">${esc(link)}</span></td></tr>
+<tr><td style="font-size:12px;line-height:18px;color:#857e9d;padding-top:26px">${foot}<br><br>Or paste this link into your browser:<br><span style="color:#a8a1bb;word-break:break-all">${esc(link)}</span></td></tr>
 </table></td></tr></table></body></html>`;
 }
 

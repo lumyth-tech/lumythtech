@@ -307,6 +307,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 48px 32px; }
 .fgrid h5 { font-size: 13px; color: var(--t2); font-weight: 500; margin-bottom: 14px; }
 .fgrid a { display: block; font-size: 13px; color: var(--t2); margin-bottom: 10px; transition: color .2s; }
 .fgrid a:hover { color: var(--t1); }
+.fgrid a.logo { display: flex; font-size: 17px; color: var(--t1); margin: 0; }
 .fbot { display: flex; justify-content: space-between; margin-top: 56px; font-family: var(--mono); font-size: 11px; color: var(--t3); gap: 20px; flex-wrap: wrap; }
 
 /* ---------- responsive ---------- */
@@ -345,7 +346,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 48px 32px; }
 }
 @media (max-width: 760px) {
   .form input { font-size: 16px; } .hint { left: 0; right: 0; text-align: center; }
-  footer a:not(.logo), .sess a, a.more { display: inline-block; padding: 5px 0; }
+  .fgrid a:not(.logo) { padding: 5px 0; margin-bottom: 4px; } .fbot a, .sess a, a.more { display: inline-block; padding: 5px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

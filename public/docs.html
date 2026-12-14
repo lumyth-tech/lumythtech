@@ -39,6 +39,7 @@
   .shot .g { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 92px; gap: 6px; padding: 8px; }
   .shot .c { border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 10px; color: var(--t2); position: relative; overflow: hidden; }
   .shot .c b { display: block; color: var(--t1); font-size: 16px; margin-top: 4px; }
+  @media (max-width: 600px) { .shot .c b { font-size: 13px; line-height: 1.3; } }
   .shot svg { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 50%; }
   .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
   .card { border: 1px solid var(--line); border-radius: 10px; padding: 22px; background: var(--bg2); transition: border-color .2s, transform .3s var(--ease); }
@@ -57,7 +58,7 @@
 <body>
 <nav class="top on">
   <a href="/" class="logo"><svg class="mark" data-mark="light" viewBox="0 0 100 120"></svg>LUMYTH</a>
-  <div class="pills"><a href="/docs" data-to="top" class="on">Home</a><a href="/docs" data-to="overview">Guide</a><a href="/docs" data-to="cases">Use cases</a></div>
+  <div class="pills"><a href="/docs" data-to="top" class="on">Overview</a><a href="/docs" data-to="cases">Use cases</a><a href="/docs" data-to="overview">Guide</a></div>
   <div class="nav-r">
     <button class="theme-btn" id="themeBtn" aria-label="Switch theme">
       <svg class="i-moon" viewBox="0 0 16 16" fill="currentColor"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5 6 6 0 1 0 13.5 10.2z"/></svg>
@@ -78,7 +79,7 @@
     <div data-rv>
       <h2>Research a token.</h2>
       <p>Search any Robinhood Chain token by name, symbol or contract and see it on one screen.</p>
-      <ul><li><b>Price chart</b><span>Candles from 5 minutes to 1 day, with the on-chain Uniswap price updated every few seconds.</span></li>
+      <ul><li><b>Price chart</b><span>Candles from 5 minutes to 1 day, with the on-chain price updated every few seconds.</span></li>
         <li><b>Holders</b><span>Holder count and how much of the supply the largest wallets hold.</span></li>
         <li><b>KOL activity</b><span>Known traders and KOL wallets in the token, with what they bought, sold and made.</span></li>
         <li><b>Flow and trades</b><span>Buy and sell flow, the biggest traders and every recent trade as it happens.</span></li></ul>
@@ -154,10 +155,10 @@
   var SH = {
     a: [['Price', '$3.26', '#5eead4'], ['Holders', '13,278', '#5eead4'], ['Liquidity', '$162K', '#b794ff'], ['Top 10 hold', '38.9%', '#fb7185'], ['Volume 24h', '$4.97M', '#5eead4'], ['Net flow 3h', '−$740', '#fb7185']],
     b: [['You', '"How is PONS doing?"', '#b794ff'], ['Agent', 'Snapshot · live', '#b794ff'], ['Price', '$0.0961', '#5eead4'], ['Market cap', '$82.6M', '#5eead4'], ['Buys / sells', '46 / 46', '#5eead4'], ['Source', 'Robinhood Chain', '#a8a1bb']],
-    c: [['You pay', '0.01 ETH', '#b794ff'], ['You get', '≈ 9.7 AMC', '#5eead4'], ['Route', 'Best of v3 + v4', '#5eead4'], ['Slippage', '1%', '#a8a1bb'], ['Signed in', 'Your wallet', '#5eead4'], ['Lumyth fee', 'None', '#a8a1bb']]
+    c: [['You pay', '0.01 ETH', '#b794ff'], ['You get', '≈ 9.7 AMC', '#5eead4'], ['Route', 'Uniswap v4', '#5eead4'], ['Slippage', '1%', '#a8a1bb'], ['Signed in', 'Your wallet', '#5eead4'], ['Lumyth fee', 'None', '#a8a1bb']]
   };
   document.querySelectorAll('[data-shot]').forEach(function (el, k) {
-    el.innerHTML = '<div class="bar"><i></i><i></i><i></i><span>lumyth.tech · example</span></div><div class="g">' + SH[el.dataset.shot].map(function (c, i) { return '<div class="c">' + c[0] + '<b>' + c[1] + '</b>' + (i % 2 === 0 ? line(7 + i * 13 + k * 101, c[2]) : '') + '</div>'; }).join('') + '</div>';
+    el.innerHTML = '<div class="bar"><i></i><i></i><i></i><span>lumyth.tech · example</span></div><div class="g">' + SH[el.dataset.shot].map(function (c, i) { return '<div class="c">' + c[0] + '<b>' + c[1] + '</b>' + (/^\$/.test(c[1]) ? line(7 + i * 13 + k * 101, c[2]) : '') + '</div>'; }).join('') + '</div>';
   });
   fetch('/api/account/session').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (!m || !m.signedIn) return; var c = document.getElementById('ctaGo'); c.textContent = 'Open live desk'; c.href = '/app'; }).catch(function () {});
   /* the menu follows the section on screen */

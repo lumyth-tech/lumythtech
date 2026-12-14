@@ -49,12 +49,13 @@
   /* ---------- token ---------- */
   function loadToken(addr) {
     if (!addr) return;
+    var before = S.info && S.token !== addr ? S.token : null;
     S.token = addr; S.candles = []; S.candleNote = null; S.info = null; S.pool = null; S.holders = null; S.holdNote = null; renderHolders(); S.trades = []; S.seen = {}; S.live = null; S.tradesState = 'loading'; S.pnl = null; S.route = undefined;
     $('kols').innerHTML = ''; $('kolSum').textContent = '';
     renderPrice(); renderTrades();
     try { localStorage.setItem('amx-token', addr); } catch (e) {}
     history.replaceState(null, '', '?token=' + addr);
-    $('pSym').textContent = '…'; $('pxBig').firstChild.nodeValue = '…';
+    $('pSym').textContent = '…'; $('pxBig').firstChild.nodeValue = '…'; $('pxCh').textContent = ''; $('pxSrc').textContent = ''; $('stats').innerHTML = '';
     return api('token/' + addr).then(function (t) {
       if (S.token !== addr) return;
       S.info = t; S.pool = t.mainPool ? t.mainPool.address : null;
@@ -66,7 +67,10 @@
       updateExec(); refreshQuote(); refreshBalance(); loadRoute();
       wsTrack(addr, sym);
       return Promise.all([loadCandles(), loadTrades(), loadSide(), loadTraders()]);
-    }).catch(function (e) { toast('Could not load token: ' + e.message, true); });
+    }).catch(function (e) {
+      toast(/not a token/.test(e.message) ? e.message : 'Could not load token: ' + e.message, true);
+      if (S.token === addr && before && /not a token/.test(e.message)) return loadToken(before); // stay on the token that was open
+    });
   }
 
   // Which pools a swap would use, and the price read from them. Looked up after the token shows, so it never waits for this.
@@ -397,7 +401,7 @@
     api('agent', { messages: S.history, context: { token: S.token, symbol: S.info && S.info.symbol } }).then(function (r) {
       S.history.push({ role: 'assistant', content: r.reply });
       th.innerHTML = esc(r.reply) + (r.rules && r.rules.length ? '<div class="chips"><button class="chip w" data-goto="auto">Open draft rule' + (r.rules.length > 1 ? 's' : '') + '</button></div>' : '');
-      $('engineNote').textContent = r.engine === 'fallback' ? (r.note || 'Claude not connected: keyword lookup only. Run `ant auth login` or set ANTHROPIC_API_KEY.') : 'Agent: ' + r.engine;
+      $('engineNote').textContent = r.engine === 'fallback' ? (r.note || 'The AI agent is offline right now. Token look-ups still work.') : 'Agent: ' + r.engine;
       if (r.board && r.board.toLowerCase() !== String(S.token).toLowerCase()) loadToken(r.board);
       if (r.rules && r.rules.length) { loadRules(); toast('Draft rule saved. Backtest it in Automations.'); }
       chat.scrollTop = chat.scrollHeight;

@@ -100,6 +100,9 @@ async function runTool(name, input, out) {
 const MEMBER_TOOLS = TOOLS.filter(t => !['create_rule', 'list_rules'].includes(t.name));
 const MEMBER_NOTE = '\n\nThis user is a member, not the desk owner: automation rules are not available to them. Do not offer to draft rules; help with research and explain that swaps are signed in their own wallet.';
 
+// Only the owner is told how to fix it.
+const offline = member => ({ engine: 'fallback', ...(member ? {} : { note: 'Claude did not accept the key on this server. Check ANTHROPIC_API_KEY in .env, then restart.' }) });
+
 export async function chat(history, context = {}, { member = false } = {}) {
   const out = { board: null, rules: [] };
   const msgs = history.filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
@@ -109,7 +112,7 @@ export async function chat(history, context = {}, { member = false } = {}) {
   if (context.token) msgs[msgs.length - 1] = { role: 'user', content: `[Desk is showing token ${context.token}${context.symbol ? ' (' + context.symbol + ')' : ''}]\n` + msgs[msgs.length - 1].content };
 
   const c = getClient();
-  if (!c) return { ...(await keywordFallback(msgs[msgs.length - 1].content, out, member)), engine: 'fallback' };
+  if (!c) return { ...(await keywordFallback(msgs[msgs.length - 1].content, out)), ...offline(member) };
 
   try {
     for (let step = 0; step < 8; step++) {
@@ -134,8 +137,8 @@ export async function chat(history, context = {}, { member = false } = {}) {
     return { reply: 'I ran out of steps for this question. Try asking something narrower.', ...out, engine: ENV.ANTHROPIC_MODEL };
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError || /api key|auth|credential/i.test(e.message)) {
-      clientErr = e; client = null;
-      return { ...(await keywordFallback(msgs[msgs.length - 1].content, out)), engine: 'fallback', note: 'No Claude credentials found: run `ant auth login` or set ANTHROPIC_API_KEY, then restart.' };
+      clientErr = e; client = null; console.error('agent: Claude refused the key, so only token look-ups work. Check ANTHROPIC_API_KEY, then restart.', e.status || '');
+      return { ...(await keywordFallback(msgs[msgs.length - 1].content, out)), ...offline(member) };
     }
     throw e;
   }
@@ -151,7 +154,7 @@ async function keywordFallback(text, out) {
     const cand = words.find(w => w.startsWith('$'))?.slice(1) || words.find(w => w === w.toUpperCase() && /[A-Z]/.test(w)) || words[words.length - 1];
     if (cand) { const hits = await market.searchTokens(cand).catch(() => []); token = hits[0]?.address; }
   }
-  if (!token) return { reply: 'Claude is not connected, so I can only look tokens up. Type a symbol (e.g. "PONS") or a contract address.', ...out };
+  if (!token) return { reply: 'I can only look tokens up right now. Type a symbol (e.g. "PONS") or a contract address.', ...out };
   out.board = token;
   const s = await snapshot(token);
   const f = s.lastHourFlow;
