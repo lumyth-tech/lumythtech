@@ -4,7 +4,7 @@
 
 Lumyth is a live trading desk for [Robinhood Chain](https://robinhoodchain.blockscout.com). Research a token, ask an AI agent about it, and swap from your own wallet, all on one screen.
 
-**Live site:** [lumyth.tech](https://lumyth.tech) · **Guide:** [lumyth.tech/docs](https://lumyth.tech/docs)
+**Live site:** [lumyth.tech](https://lumyth.tech) · **Guide:** [lumyth.tech/docs](https://lumyth.tech/docs) · **X:** [@lumythtech](https://x.com/lumythtech)
 
 ![The Lumyth desk showing a token](docs/desk.png)
 
