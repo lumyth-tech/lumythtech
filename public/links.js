@@ -23,4 +23,11 @@
   // The page is still growing while it loads, so this waits for the end of it.
   if (document.readyState === 'complete') arrive(); else addEventListener('load', function () { setTimeout(arrive, 0); });
   addEventListener('hashchange', arrive);
+  // Copy buttons (the $LUMYTH contract)
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-copy]'); if (!b) return;
+    var v = b.getAttribute('data-copy'), done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { prompt('Copy the contract', v); });
+    else prompt('Copy the contract', v);
+  });
 })();

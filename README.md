@@ -6,6 +6,8 @@ Lumyth is a live trading desk for [Robinhood Chain](https://robinhoodchain.block
 
 **Live site:** [lumyth.tech](https://lumyth.tech) · **Guide:** [lumyth.tech/docs](https://lumyth.tech/docs) · **X:** [@lumythtech](https://x.com/lumythtech)
 
+**$LUMYTH** official contract on Robinhood Chain: [`0xca51d86eb6e3df28C9f8cD01B9793Bb737A9E031`](https://robinhoodchain.blockscout.com/token/0xca51d86eb6e3df28C9f8cD01B9793Bb737A9E031)
+
 ![The Lumyth desk showing a token](docs/desk.png)
 
 ## What it does

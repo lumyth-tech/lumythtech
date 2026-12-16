@@ -178,7 +178,7 @@
     ['Is this advice?', 'No. Lumyth shows data and answers questions about it. It does not recommend trades and it does not promise returns.'],
     ['Which markets are live?', 'Robinhood Chain. Tokens on a Pons curve or with a Uniswap v3 or v4 pool can be swapped, and any token there can be researched.'],
     ['Does Lumyth charge a fee?', 'Signing up is free and Lumyth adds no fee to swaps. You pay the pool fee and network gas.'],
-    ['Is there a Lumyth token?', 'No. Anyone offering one is not us. News from us comes on X, from <a href="https://x.com/lumythtech" target="_blank" rel="noopener" style="text-decoration:underline">@lumythtech</a>.']
+    ['Is there a Lumyth token?', 'Yes: $LUMYTH on Robinhood Chain. The only official contract is <span class="mono" style="word-break:break-all">0xca51d86eb6e3df28C9f8cD01B9793Bb737A9E031</span>. Any other contract using the name is not ours. News comes only from <a href="https://x.com/lumythtech" target="_blank" rel="noopener" style="text-decoration:underline">@lumythtech</a>.']
   ];
   var list = $('#faqList');
   list.innerHTML = FAQ.map(function (f, i) {

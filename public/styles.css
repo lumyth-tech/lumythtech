@@ -308,6 +308,11 @@ footer { border-top: 1px solid var(--line); padding: 56px 48px 32px; }
 .fgrid a { display: block; font-size: 13px; color: var(--t2); margin-bottom: 10px; transition: color .2s; }
 .fgrid a:hover { color: var(--t1); }
 .fgrid a.logo { display: flex; font-size: 17px; color: var(--t1); margin: 0; }
+.ca { display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap; border: 1px solid var(--line2); border-radius: 12px; padding: 16px 20px; margin-bottom: 48px; background: linear-gradient(90deg, rgba(183, 148, 255, .08), transparent 70%); }
+.ca-l { font-weight: 600; font-size: 15px; color: var(--t1); display: flex; flex-direction: column; gap: 2px; } .ca-l small { font-weight: 400; font-size: 12px; color: var(--t2); }
+.ca code { flex: 1; min-width: 0; font-size: 14px; color: var(--accent2); word-break: break-all; }
+@media (max-width: 600px) { .ca { padding: 16px; gap: 12px; } .ca code { flex-basis: 100%; font-size: 12px; word-break: normal; white-space: nowrap; } }
+.ca-b { display: flex; gap: 8px; } .ca-btn { font: 500 12px var(--sans); color: var(--t1); background: none; border: 1px solid var(--line2); border-radius: 7px; padding: 8px 14px; cursor: pointer; transition: border-color .2s; } .ca-btn:hover { border-color: var(--accent); }
 .fbot { display: flex; justify-content: space-between; margin-top: 56px; font-family: var(--mono); font-size: 11px; color: var(--t3); gap: 20px; flex-wrap: wrap; }
 
 /* ---------- responsive ---------- */
